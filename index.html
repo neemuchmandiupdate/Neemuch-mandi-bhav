@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neemuch Mandi Update</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f1;color:#222}
+header{background:#126b3a;color:white;text-align:center;padding:25px 12px}
+header h1{font-size:25px;margin:0}
+header p{margin:8px 0 0}
+nav{background:#084d2a;padding:13px;text-align:center}
+nav a{color:white;text-decoration:none;margin:0 12px;font-weight:bold}
+.container{max-width:900px;margin:20px auto;padding:0 12px}
+.card{background:white;padding:18px;border-radius:12px;margin-bottom:17px;box-shadow:0 2px 8px #0001}
+h2{color:#126b3a;font-size:20px}
+input,button{padding:12px;border:1px solid #ccc;border-radius:7px;font-size:15px}
+input{width:100%;margin:7px 0}
+button{background:#126b3a;color:white;border:0;cursor:pointer}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 5px;text-align:center;border-bottom:1px solid #ddd}
+th{background:#126b3a;color:white}
+.note{font-size:12px;color:#777}
+#admin{display:none}
+footer{background:#084d2a;color:white;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌾 Neemuch Mandi Update</h1>
+<p>नीमच मंडी के रोजाना भाव</p>
+</header>
+
+<nav>
+<a href="#home">होम</a>
+<a href="#bhaav">मंडी भाव</a>
+<a href="#adminbox">Admin</a>
+</nav>
+
+<div class="container" id="home">
+
+<div class="card">
+<h2>आज के मंडी भाव</h2>
+<input id="search" placeholder="फसल का नाम खोजें..." oninput="showData()">
+<p class="note">सभी भाव रुपये प्रति क्विंटल में हैं।</p>
+</div>
+
+<div class="card" id="bhaav">
+<h2>🌱 फसल भाव सूची</h2>
+<table>
+<thead>
+<tr>
+<th>फसल</th>
+<th>न्यूनतम</th>
+<th>अधिकतम</th>
+</tr>
+</thead>
+<tbody id="cropRows"></tbody>
+</table>
+<p class="note">ये केवल डेमो भाव हैं, वास्तविक मंडी भाव नहीं।</p>
+</div>
+
+<div class="card">
+<h2>📢 मंडी अपडेट</h2>
+<p>नीमच मंडी के ताजा भाव और जरूरी जानकारी यहाँ प्रकाशित की जाएगी।</p>
+</div>
+
+<div class="card" id="adminbox">
+<h2>🔐 Admin Panel</h2>
+<input id="password" type="password" placeholder="Admin Password">
+<button onclick="login()">Login</button>
+
+<div id="admin">
+<h2>नया भाव जोड़ें</h2>
+<input id="crop" placeholder="फसल का नाम">
+<input id="min" type="number" placeholder="न्यूनतम भाव">
+<input id="max" type="number" placeholder="अधिकतम भाव">
+<button onclick="addCrop()">भाव जोड़ें</button>
+<p class="note">यह डेमो पैनल है। डेटा स्थायी रूप से सेव नहीं होता।</p>
+</div>
+</div>
+</div>
+
+<footer>
+Neemuch Mandi Update © 2026
+</footer>
+
+<script>
+let crops=[
+{name:"सोयाबीन",min:4000,max:5000},
+{name:"लहसुन",min:5000,max:12000},
+{name:"अश्वगंधा",min:6000,max:12000},
+{name:"मक्का",min:1800,max:2300},
+{name:"गेहूं",min:2200,max:2800},
+{name:"चना",min:4500,max:5500}
+];
+
+function showData(){
+let s=document.getElementById("search").value.toLowerCase();
+let rows="";
+crops.filter(c=>c.name.toLowerCase().includes(s)).forEach(c=>{
+rows+=`<tr><td>${c.name}</td><td>₹${c.min}</td><td>₹${c.max}</td></tr>`;
+});
+document.getElementById("cropRows").innerHTML=rows||"<tr><td colspan='3'>फसल नहीं मिली</td></tr>";
+}
+
+function login(){
+if(document.getElementById("password").value==="1234"){
+document.getElementById("admin").style.display="block";
+alert("Admin Panel खुल गया");
+}else{
+alert("गलत Password");
+}
+}
+
+function addCrop(){
+let name=document.getElementById("crop").value.trim();
+let min=Number(document.getElementById("min").value);
+let max=Number(document.getElementById("max").value);
+if(!name||!min||!max||min>max){
+alert("सही जानकारी भरें");
+return;
+}
+crops.push({name,min,max});
+showData();
+alert("भाव जुड़ गया");
+}
+showData();
+</script>
+</body>
+</html>
