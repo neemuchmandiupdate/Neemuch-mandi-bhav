@@ -4,134 +4,172 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Neemuch Mandi Update</title>
+<meta name="theme-color" content="#123d2b">
+<title>Neemuch Mandi Update | नीमच मंडी भाव</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5f1;color:#222}
-header{background:#126b3a;color:white;text-align:center;padding:25px 12px}
-header h1{font-size:25px;margin:0}
-header p{margin:8px 0 0}
-nav{background:#084d2a;padding:13px;text-align:center}
-nav a{color:white;text-decoration:none;margin:0 12px;font-weight:bold}
-.container{max-width:900px;margin:20px auto;padding:0 12px}
-.card{background:white;padding:18px;border-radius:12px;margin-bottom:17px;box-shadow:0 2px 8px #0001}
-h2{color:#126b3a;font-size:20px}
-input,button{padding:12px;border:1px solid #ccc;border-radius:7px;font-size:15px}
-input{width:100%;margin:7px 0}
-button{background:#126b3a;color:white;border:0;cursor:pointer}
-table{width:100%;border-collapse:collapse}
-th,td{padding:12px 5px;text-align:center;border-bottom:1px solid #ddd}
-th{background:#126b3a;color:white}
-.note{font-size:12px;color:#777}
-#admin{display:none}
-footer{background:#084d2a;color:white;text-align:center;padding:20px}
-footer p{margin:7px 0}
-.founder{font-size:14px;color:#d8f3df}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--green:#123d2b;--green2:#1d6846;--gold:#d9ad55;--cream:#f5f8f3}
+body{font-family:Arial,sans-serif;background:var(--cream);color:#20352a}
+header{background:var(--green);color:white;padding:17px 5%;position:sticky;top:0;z-index:10;box-shadow:0 3px 15px #0002}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--gold)}
+.hero{background:linear-gradient(120deg,#123d2b,#23744c);color:white;padding:65px 7% 55px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff22;border-radius:50%;right:7%;top:-75px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 70px #ffffff08;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(25px) rotate(15deg)}}
+.hero-content{position:relative;z-index:1;max-width:650px;animation:up .8s ease}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.tag{display:inline-block;color:#f6d68d;border:1px solid #f6d68d88;padding:7px 13px;border-radius:30px;font-size:12px;margin-bottom:18px}
+.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.2;margin-bottom:15px}
+.hero p{color:#d9e9df;line-height:1.7;max-width:520px}
+.hero-btn{display:inline-block;margin-top:24px;background:var(--gold);color:#183c2b;padding:13px 22px;border-radius:8px;text-decoration:none;font-weight:bold}
+section{padding:42px 6%;scroll-margin-top:85px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.section-head h2{font-size:25px;color:var(--green)}
+.section-head p{font-size:13px;color:#738077;margin-top:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.card{background:white;border:1px solid #e6ece5;border-radius:14px;padding:20px;box-shadow:0 5px 18px #173c2810;transition:.25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 25px #173c2820}
+.crop-icon{font-size:28px;margin-bottom:12px}
+.card h3{font-size:17px;color:var(--green);margin-bottom:8px}
+.card p{font-size:13px;color:#728078;line-height:1.6}
+.price{font-size:22px;color:var(--green2);font-weight:bold;margin:8px 0}
+.demo{font-size:11px;color:#a16d16;background:#fff5df;padding:6px 9px;border-radius:6px;display:inline-block;margin-top:9px}
+.search{width:100%;max-width:400px;padding:12px 14px;border:1px solid #dce5dc;border-radius:8px;font-size:15px;outline-color:var(--green2)}
+.table-wrap{overflow-x:auto;background:white;border-radius:12px;border:1px solid #e6ece5}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{text-align:left;padding:15px;border-bottom:1px solid #edf0ed;font-size:14px}
+th{background:#eaf2eb;color:var(--green)}
+.notice{border-left:4px solid var(--gold);background:white;padding:18px;border-radius:8px;margin-bottom:12px;box-shadow:0 3px 12px #00000008}
+.notice h3{color:var(--green);font-size:16px;margin-bottom:7px}
+.notice p{font-size:13px;color:#6b786f;line-height:1.6}
+.directory-empty{text-align:center;padding:30px;background:white;border-radius:12px;color:#738077;line-height:1.8}
+.ad-box{background:#e9f1e9;border:1px dashed #8ca994;border-radius:14px;text-align:center;padding:30px}
+.ad-box h3{color:var(--green);margin-bottom:8px}
+.ad-box p{font-size:13px;color:#68786d}
+footer{background:#102f22;color:#d9e8dd;text-align:center;padding:28px 15px;font-size:13px;line-height:2}
+footer strong{color:var(--gold)}
+footer a{color:#e7c579;text-decoration:none}
+@media(max-width:600px){
+ header{padding:14px 4%}
+ .logo{font-size:18px}
+ nav{gap:12px}
+ nav a{font-size:12px}
+ .hero{padding:50px 6%}
+ section{padding:32px 5%}
+ .section-head h2{font-size:22px}
+}
 </style>
 </head>
 <body>
 
 <header>
-<h1>🌾 Neemuch Mandi Update</h1>
-<p>नीमच मंडी के रोजाना भाव</p>
+ <div class="nav">
+  <div class="logo">🌾 Neemuch <span>Mandi Update</span></div>
+  <nav>
+   <a href="#home">होम</a>
+   <a href="#bhav">मंडी भाव</a>
+   <a href="#news">समाचार</a>
+   <a href="#directory">दुकानें</a>
+  </nav>
+ </div>
 </header>
 
-<nav>
-<a href="#home">होम</a>
-<a href="#bhaav">मंडी भाव</a>
-<a href="#adminbox">Admin</a>
-</nav>
+<main>
+<section class="hero" id="home">
+ <div class="hero-content">
+  <span class="tag">🌿 नीमच मंडी की जानकारी</span>
+  <h1>मंडी की हर जानकारी,<br>अब आपके मोबाइल पर</h1>
+  <p>नीमच मंडी के भाव, कृषि समाचार और व्यापार से जुड़ी जानकारी एक ही जगह पर।</p>
+  <a href="#bhav" class="hero-btn">मंडी भाव देखें →</a>
+ </div>
+</section>
 
-<div class="container" id="home">
+<section id="bhav">
+ <div class="section-head">
+  <div>
+   <h2>📊 मंडी भाव</h2>
+   <p>फसल के अनुसार भाव खोजें</p>
+  </div>
+  <span class="demo">डेमो डेटा · असली भाव नहीं</span>
+ </div>
+ <input class="search" id="search" placeholder="🔍 फसल का नाम खोजें...">
+ <div class="table-wrap" style="margin-top:18px">
+  <table>
+   <thead><tr><th>फसल</th><th>न्यूनतम भाव</th><th>अधिकतम भाव</th></tr></thead>
+   <tbody id="priceRows">
+    <tr><td>सोयाबीन</td><td>₹4,000</td><td>₹4,500</td></tr>
+    <tr><td>लहसुन</td><td>₹5,000</td><td>₹12,000</td></tr>
+    <tr><td>अश्वगंधा</td><td>₹8,000</td><td>₹15,000</td></tr>
+    <tr><td>मक्का</td><td>₹1,800</td><td>₹2,200</td></tr>
+    <tr><td>गेहूं</td><td>₹2,300</td><td>₹2,700</td></tr>
+    <tr><td>चना</td><td>₹5,000</td><td>₹5,500</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <p style="font-size:12px;color:#a16d16;margin-top:10px">नोट: ये केवल डिजाइन जाँचने के लिए उदाहरण हैं। इन्हें वास्तविक मंडी भाव न मानें।</p>
+</section>
 
-<div class="card">
-<h2>आज के मंडी भाव</h2>
-<input id="search" placeholder="फसल का नाम खोजें..." oninput="showData()">
-<p class="note">सभी भाव रुपये प्रति क्विंटल में हैं।</p>
-</div>
+<section style="background:#edf3ec" id="news">
+ <div class="section-head">
+  <div>
+   <h2>📰 मंडी समाचार और अपडेट</h2>
+   <p>जरूरी सूचनाएँ एक जगह</p>
+  </div>
+ </div>
+ <div class="notice">
+  <h3>📢 मंडी की ताजा सूचनाएँ</h3>
+  <p>जल्द ही यहाँ मंडी की आवक, नीलामी और छुट्टियों से जुड़ी सत्यापित सूचनाएँ प्रकाशित की जाएँगी।</p>
+ </div>
+ <div class="notice">
+  <h3>🌱 किसान जानकारी</h3>
+  <p>किसानों के लिए खेती और कृषि बाजार से जुड़ी उपयोगी जानकारी जल्द उपलब्ध होगी।</p>
+ </div>
+</section>
 
-<div class="card" id="bhaav">
-<h2>🌱 फसल भाव सूची</h2>
-<table>
-<thead>
-<tr>
-<th>फसल</th>
-<th>न्यूनतम</th>
-<th>अधिकतम</th>
-</tr>
-</thead>
-<tbody id="cropRows"></tbody>
-</table>
-<p class="note">ये केवल डेमो भाव हैं, वास्तविक मंडी भाव नहीं।</p>
-</div>
+<section id="directory">
+ <div class="section-head">
+  <div>
+   <h2>🏪 कृषि व्यापार डायरेक्टरी</h2>
+   <p>नीमच के कृषि व्यापारियों की जानकारी</p>
+  </div>
+ </div>
+ <div class="directory-empty">
+  <div style="font-size:35px">🏬</div>
+  <strong>दुकानों की सूची जल्द आएगी</strong>
+  <p>खाद, बीज, दवाई और कृषि दुकानों की जानकारी यहाँ जोड़ी जाएगी।</p>
+ </div>
+</section>
 
-<div class="card">
-<h2>📢 मंडी अपडेट</h2>
-<p>नीमच मंडी के ताजा भाव और जरूरी जानकारी यहाँ प्रकाशित की जाएगी।</p>
-</div>
-
-<div class="card" id="adminbox">
-<h2>🔐 Admin Panel</h2>
-<input id="password" type="password" placeholder="Admin Password">
-<button onclick="login()">Login</button>
-
-<div id="admin">
-<h2>नया भाव जोड़ें</h2>
-<input id="crop" placeholder="फसल का नाम">
-<input id="min" type="number" placeholder="न्यूनतम भाव">
-<input id="max" type="number" placeholder="अधिकतम भाव">
-<button onclick="addCrop()">भाव जोड़ें</button>
-<p class="note">यह डेमो पैनल है। डेटा स्थायी रूप से सेव नहीं होता।</p>
-</div>
-</div>
-</div>
+<section>
+ <div class="ad-box">
+  <h3>📢 अपने व्यापार का प्रचार करें</h3>
+  <p>स्थानीय व्यापारियों के लिए विज्ञापन और स्पॉन्सर्ड लिस्टिंग की सुविधा जल्द शुरू होगी।</p>
+  <span class="demo">प्रायोजित विज्ञापन सुविधा जल्द उपलब्ध</span>
+ </div>
+</section>
+</main>
 
 <footer>
-<p>Neemuch Mandi Update © 2026</p>
-<p class="founder">Founder & Developer: Nitesh Dhaker</p>
+ <div style="font-size:20px">🌾 <strong>Neemuch Mandi Update</strong></div>
+ <p>नीमच मंडी की जानकारी, एक ही जगह</p>
+ <p>Founder & Developer: <strong>Nitesh Dhaker</strong></p>
+ <p>© 2026 Neemuch Mandi Update</p>
 </footer>
 
 <script>
-let crops=[
-{name:"सोयाबीन",min:4000,max:5000},
-{name:"लहसुन",min:5000,max:12000},
-{name:"अश्वगंधा",min:6000,max:12000},
-{name:"मक्का",min:1800,max:2300},
-{name:"गेहूं",min:2200,max:2800},
-{name:"चना",min:4500,max:5500}
-];
-
-function showData(){
-let s=document.getElementById("search").value.toLowerCase();
-let rows="";
-crops.filter(c=>c.name.toLowerCase().includes(s)).forEach(c=>{
-rows+=`<tr><td>${c.name}</td><td>₹${c.min}</td><td>₹${c.max}</td></tr>`;
+const search=document.getElementById("search");
+const rows=document.querySelectorAll("#priceRows tr");
+search.addEventListener("input",function(){
+ const value=this.value.trim().toLowerCase();
+ rows.forEach(row=>{
+  row.style.display=row.cells[0].textContent.toLowerCase().includes(value)?"":"none";
+ });
 });
-document.getElementById("cropRows").innerHTML=rows||"<tr><td colspan='3'>फसल नहीं मिली</td></tr>";
-}
-
-function login(){
-if(document.getElementById("password").value==="1234"){
-document.getElementById("admin").style.display="block";
-alert("Admin Panel खुल गया");
-}else{
-alert("गलत Password");
-}
-}
-
-function addCrop(){
-let name=document.getElementById("crop").value.trim();
-let min=Number(document.getElementById("min").value);
-let max=Number(document.getElementById("max").value);
-if(!name||!min||!max||min>max){
-alert("सही जानकारी भरें");
-return;
-}
-crops.push({name,min,max});
-showData();
-alert("भाव जुड़ गया");
-}
-showData();
 </script>
 </body>
 </html>
+
